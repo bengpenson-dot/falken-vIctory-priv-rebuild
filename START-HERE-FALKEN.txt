@@ -1,0 +1,55 @@
+FALKEN - FRESH VIctory-NVIDIA SOURCE BUILD
+========================================
+This is the supplied VIctory-NVIDIA-main source tree with selected prior
+Falken changes integrated into the NEW source, not an old Kelvaroq binary.
+All original source files and original launch scripts are retained.
+No game files, SDK binaries, old compiled engines or shader caches included.
+Use only your legally obtained game files.
+
+Windows x64: Rust (the supplied rust-toolchain.toml pins the version),
+Visual Studio C++ Build Tools/MSVC and Python must be installed.
+Extract into a new folder, e.g. Desktop\Falken-Victory-Fresh.
+Double click START-FALKEN.cmd. First run compiles, runs three source
+regression tests, stages an already installed Microsoft Agility SDK or uses
+the supplied official SDK downloader, verifies root signatures, then starts
+using the new fork's own play command. If exactly one complete installation
+is in Downloads (or directly beneath it), the launcher detects it. Otherwise
+select the folder containing both game_scarlett_master.exe and shaders.rpf.
+You can explicitly set a directory: python Falken.py --game "D:\YourDump"
+
+BUILD-FALKEN.cmd: compile/test/probe only; does not launch the game.
+TEST-FALKEN.cmd: targeted four-shader validation and pipeline tests only.
+START-FALKEN.cmd --series-s: lower-resolution alternative.
+START-FALKEN.cmd --dlss quality: opt into DLSS (uses upstream SDK setup).
+Default launch: Series X, 1080-to-1440 render profile, native title upscaling,
+frame generation off, 30 FPS cap. The upstream F1 settings menu can override
+these defaults on later runs. F3 shows statistics.
+
+Logs/settings/saves: %LOCALAPPDATA%\Falken-Victory-Fresh
+Build/probe logs: %LOCALAPPDATA%\Falken-Victory-Fresh\build-logs
+Targeted validation: %LOCALAPPDATA%\Falken-Victory-Fresh\validation
+Shader caches are isolated per compiled executable hash.
+Old Kelvaroq folders and original saves are not changed or deleted.
+Fresh settings and saves are intentional: no automatic import of old data.
+
+INTEGRATION DETAILS
+- New fork already has dynamic D3D12 SDK version and delayed-loading exports.
+  Kept intact. Added only previous DirectX root-signature probe.
+- Rebased FrontFace interpolation repair after the new source's unused-input
+  interpolation normalization. Three unit tests included. Windows validation
+  and real graphics are NOT yet tested for this new source.
+- Offline pipeline tests automatically query host wave capabilities unless
+  an explicit VICTORY_HOST_MAX_WAVE is supplied. HRESULT included in errors.
+- Did not transplant old v0.1 identity-mask patch: the specific old helper
+  no longer exists in the new translator. The new wave logic stays intact.
+- No previous paired-wave, forced synchronous submit, heap overrides,
+  cache files, staging directory or old configuration carried over.
+- NVIDIA/AMD/Microsoft proprietary SDKs are not bundled; the upstream
+  downloader remains available, or use --sdk-dir for an installed SDK.
+- falken/changes.patch documents the five Rust source file changes.
+
+VALIDATION LIMITS
+Archive integrity, guarded source edits, and Python helper syntax checked in
+preparation. No Windows/MSVC or RTX GPU available to compile or test here.
+This is a complete source distribution, not a precompiled executable or a
+verified solution for black skin, ghosting, missing textures or FPS.
